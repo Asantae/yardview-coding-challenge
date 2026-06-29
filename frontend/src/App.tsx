@@ -19,7 +19,7 @@ export default function App() {
   const [error, setError] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
 
-  // Reload whenever the active filter changes (status filtering happens server-side).
+  // refetch when the filter changes, API handles the actual filtering
   useEffect(() => {
     let cancelled = false
 
@@ -44,7 +44,7 @@ export default function App() {
 
   async function handleCreate(payload: CreateTaskPayload) {
     const created = await createTask(payload)
-    // Only show it in the current view if it matches the active filter.
+    // Only add to the list if it matches what we're currently showing.
     if (filter === 'all' || filter === created.status) {
       setTasks((prev) => [...prev, created])
     }
@@ -54,7 +54,7 @@ export default function App() {
     try {
       const updated = await updateTask(id, { status })
       setTasks((prev) =>
-        // If we're filtering by status, drop tasks that no longer match.
+        // if filtered, remove tasks that no longer match
         prev
           .map((t) => (t.id === id ? updated : t))
           .filter((t) => filter === 'all' || t.status === filter),

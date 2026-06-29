@@ -7,8 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(opt =>
     opt.UseSqlite("Data Source=tasks.db"));
 
-// Serialize/deserialize the status enum as its string name (todo, in_progress, done)
-// instead of an integer, so the JSON contract stays readable on both sides.
+
+
 builder.Services.AddControllers()
     .AddJsonOptions(opt =>
         opt.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));

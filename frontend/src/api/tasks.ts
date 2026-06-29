@@ -7,8 +7,7 @@ import type {
 
 const BASE_URL = 'http://localhost:5006/tasks'
 
-// Centralized fetch wrapper: throws a useful Error on any non-2xx response so
-// callers can just try/catch. Pulls the API's { error } message when present.
+// generic wrapper so every caller gets consistent error handling
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(url, {
     headers: { 'Content-Type': 'application/json' },
@@ -21,12 +20,12 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
       const body = await res.json()
       if (body?.error) message = body.error
     } catch {
-      // response had no JSON body; keep the default message
+      // no body, that's fine
     }
     throw new Error(message)
   }
 
-  // 204 No Content has no body to parse.
+  // 204 = no body
   if (res.status === 204) return undefined as T
   return res.json() as Promise<T>
 }

@@ -15,7 +15,7 @@ export default function TaskForm({ onCreate }: Props) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
 
-    // Client-side title validation before hitting the API.
+    // don't bother hitting the API if title is empty
     if (!title.trim()) {
       setError('Title is required.')
       return
@@ -29,7 +29,7 @@ export default function TaskForm({ onCreate }: Props) {
         description: description.trim() || null,
         dueDate: dueDate || null,
       })
-      // Clear the form only after a successful create.
+      // Clear only if the request succeeded.
       setTitle('')
       setDescription('')
       setDueDate('')

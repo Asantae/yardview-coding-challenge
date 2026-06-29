@@ -72,8 +72,7 @@ public class TasksController : ControllerBase
         if (task is null)
             return NotFound(new { error = $"Task {id} not found." });
 
-        // Only fields present in the request are touched. A title that is sent
-        // but blank is a client error; a title left out is simply unchanged.
+        // only update fields that were actually sent
         if (request.Title is not null)
         {
             if (string.IsNullOrWhiteSpace(request.Title))
