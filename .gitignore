@@ -1,0 +1,12 @@
+# .NET
+bin/
+obj/
+*.db
+
+# Node
+node_modules/
+dist/
+
+# Misc
+.env
+.DS_Store
